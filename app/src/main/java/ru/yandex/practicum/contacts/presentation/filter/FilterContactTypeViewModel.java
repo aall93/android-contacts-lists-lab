@@ -1,5 +1,6 @@
 package ru.yandex.practicum.contacts.presentation.filter;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -62,11 +63,16 @@ public class FilterContactTypeViewModel extends BaseBottomSheetViewModel {
     private void updateFilterContactTypes() {
         // создайте массив строк. Для инициализации используйте метод ContactType.getContactTypes(),
         // который должен возвращать список всех доступных источников контактов
-
+        String[] strFilterContactTypes = ContactType.getContactTypes();
         // создайте список типа FilterContactTypeUi и заполните его с помощью цикла forEach
         // forEach должен бежать по строковому массиву, который вы создали ранее
-
+        ArrayList<FilterContactTypeUi> listFilterContactTypes = new ArrayList<FilterContactTypeUi>();
+        listFilterContactTypes.add(createAllSelectedItem(strFilterContactTypes));
+        for (String str : strFilterContactTypes) {
+            listFilterContactTypes.add(createFilterContactType(str));
+        }
         // вызовите меотод setValue() у переменной filterContactTypesLiveDate и передайте в качестве аргументы ваш список типа FilterContactTypeUi
+        filterContactTypesLiveDate.setValue(listFilterContactTypes);
     }
 
     @NonNull
